@@ -174,3 +174,53 @@ document.querySelectorAll('[data-year]').forEach(el => {
   }
 })();
 
+// Submit enquiries without navigating away from the homepage.
+const contactForm = document.getElementById("form");
+if (contactForm) {
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('[data-contact-status]');
+  const idleLabel = button.textContent;
+
+  function showStatus(label, state, message = '') {
+    button.textContent = label;
+    status.textContent = message;
+    if (state) {
+      status.dataset.state = state;
+    } else {
+      delete status.dataset.state;
+    }
+  }
+
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    const data = Object.fromEntries(new FormData(contactForm));
+
+    button.disabled = true;
+    showStatus('Sending…');
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: contactForm.method,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error('Web3Forms did not accept the enquiry');
+      }
+
+      contactForm.reset();
+      showStatus('Enquiry sent', 'success', 'Thanks for getting in touch. Your enquiry was sent.');
+    } catch {
+      showStatus('Try again', 'error', 'We couldn’t confirm your enquiry was sent. Please try again.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  contactForm.addEventListener('input', () => {  // Reset the status message when the user starts typing again
+    if (!button.disabled && status.textContent) showStatus(idleLabel);
+  });
+}

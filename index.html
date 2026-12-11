@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -483,14 +483,50 @@
 
 <section class="cta" id="connect">
   <div class="wrap">
-    <div class="eyebrow reveal">Contact</div>
-    <h2 class="reveal">Discuss your next digital project.</h2>
-    <p class="sub reveal">Contact us to discuss your website, advertising, hosting, analytics, or network requirements.</p>
-    <div class="cta-row reveal">
-      <a class="btn btn-primary" href="tel:+13136468164">Call +1 (313) 646-8164
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-outline" href="mailto:contact@umes.in">Email us</a>
+    <div class="contact-layout">
+      <div>
+        <div class="eyebrow reveal">Contact</div>
+        <h2 class="reveal">Discuss your next digital project.</h2>
+        <p class="sub reveal">Contact us to discuss your website, advertising, hosting, analytics, or network requirements.</p>
+      </div>
+
+      <form id="form" class="contact-form" aria-label="Contact UMES" action="https://api.web3forms.com/submit" method="post">
+        <!-- Add the public Web3Forms access key for contact@umes.in. -->
+        <input type="hidden" name="access_key" value="b6e4c13b-c476-4c14-ad96-a57af5190d98">
+        <input type="hidden" name="subject" value="New enquiry from umes.in">
+        <input type="checkbox" name="botcheck" style="display:none">
+
+        <div class="contact-form-details">
+          <div>
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div>
+          <label for="contact-enquiry-type">Enquiry type</label>
+          <select id="contact-enquiry-type" name="enquiry_type" required>
+            <option value="" disabled selected>Select an enquiry type</option>
+            <option>Website Design &amp; Development</option>
+            <option>Domain &amp; Hosting</option>
+            <option>Digital Marketing</option>
+            <option>Content &amp; Analytics</option>
+            <option>Network Architecture</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit">Send enquiry</button>
+          <p data-contact-status role="status"></p>
+        </div>
+      </form>
     </div>
 
     <div class="contact-grid">
@@ -544,6 +580,6 @@
   </div>
 </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

@@ -1285,6 +1285,90 @@ nav.primary-nav>a:hover,
   border-color: #fff;
 }
 
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+@media(max-width:900px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--radius);
+  background: var(--dark-2);
+  color-scheme: dark;
+}
+
+.contact-form-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 18px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.contact-form input:not([type="hidden"]),
+.contact-form select,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 8px;
+  background: var(--dark);
+  color: var(--on-dark);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form .btn {
+  justify-self: start;
+  inline-size: min(10rem, 100%);
+  justify-content: center;
+}
+
+.contact-form [data-contact-status][data-state] {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-inline-start-width: 4px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact-form [data-contact-status][data-state="success"] {
+  border-color: #45875e;
+  background: #142d21;
+  color: #c5f7d6;
+}
+
+.contact-form [data-contact-status][data-state="error"] {
+  border-color: #ab5b5d;
+  background: #351c20;
+  color: #ffd1cf;
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1434,7 +1518,10 @@ footer p {
 a:focus-visible,
 .btn:focus-visible,
 .menu-btn:focus-visible,
-.filter-btn:focus-visible {
+.filter-btn:focus-visible,
+.contact-form input:focus-visible,
+.contact-form select:focus-visible,
+.contact-form textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
