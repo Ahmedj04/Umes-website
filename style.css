@@ -581,12 +581,94 @@ nav.primary-nav>a:hover,
 }
 
 .hero {
-  padding: 110px 0 90px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px, 7vw, 104px) 0 clamp(48px, 6vw, 80px);
 }
 
-@media(max-width:640px) {
+.hero-dot-field {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 79% 74% at 94% 40%, #000 18%, transparent 87%);
+}
+
+.hero-dot-field::before {
+  --dot-color: rgba(63, 56, 58, .25);
+  content: "";
+  position: absolute;
+  inset: -22px;
+  background: linear-gradient(110deg,
+    var(--dot-color) 30%,
+    rgba(255, 90, 31, .28) 43%,
+    rgba(255, 90, 31, .68) 50%,
+    rgba(255, 90, 31, .28) 57%,
+    var(--dot-color) 70%) 32% center / 225% 100%;
+  mask: radial-gradient(circle, #000 1px, transparent 1.55px) 0 0 / 22px 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-dot-field::before {
+    animation: hero-dots-drift 22s ease-in-out infinite alternate,
+      hero-dots-highlight 7.5s ease-in-out infinite alternate;
+  }
+
+  .hero .pill,
+  .hero h1,
+  .hero .lead,
+  .hero .cta-row {
+    animation: hero-content-enter .62s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .hero h1 {
+    animation-delay: .08s;
+  }
+
+  .hero .lead {
+    animation-delay: .16s;
+  }
+
+  .hero .cta-row {
+    animation-delay: .24s;
+  }
+}
+
+@keyframes hero-dots-drift {
+  to {
+    transform: translate(-14px, 10px);
+  }
+}
+
+@keyframes hero-dots-highlight {
+  to {
+    background-position: 73% center;
+  }
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: .68;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
   .hero {
-    padding: 64px 0 60px;
+    padding: 64px 0 50px;
+  }
+
+  .hero-dot-field {
+    inset: 0 0 auto 27%;
+    height: 21rem;
+    mask-image: radial-gradient(ellipse 82% 76% at 100% 16%, #000 10%, transparent 90%);
   }
 }
 
@@ -636,13 +718,12 @@ nav.primary-nav>a:hover,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  margin-top: 80px;
+  margin-bottom: clamp(56px, 7vw, 90px);
 }
 
 @media(max-width:860px) {
   .quick {
     grid-template-columns: 1fr;
-    margin-top: 56px;
   }
 }
 
